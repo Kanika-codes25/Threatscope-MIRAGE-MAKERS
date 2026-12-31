@@ -1,3 +1,5 @@
+
+
 # ThreatScope
 
 **Website Security Assessment and Threat Intelligence Platform**
@@ -28,9 +30,10 @@ The project includes a React frontend and a Python/FastAPI backend. It also incl
 | Backend | Python, FastAPI |
 | Database | SQLite |
 | ORM | SQLAlchemy |
-| HTTP client | HTTPX |
-| External reputation service | URLhaus (optional) |
+| HTTP Client | HTTPX |
+| External Reputation Service | URLhaus (optional) |
 | Testing | Pytest |
+| Security Standards & References | OWASP WSTG and OWASP ASVS 5.0 |
 
 ## Project Structure
 
@@ -83,7 +86,7 @@ Install the following before running the project:
 
 Open a terminal in the project root directory.
 
-### 1. Set up the backend
+### 1. Set Up the Backend
 
 Move into the backend folder:
 
@@ -115,7 +118,9 @@ Install Python dependencies:
 pip install -r requirements.txt
 ```
 
-Create a `.env` file in the project root or configure the backend environment according to `backend/app/config.py`. The supplied `.env.example` contains:
+Create a `.env` file in the project root or configure the backend environment according to `backend/app/config.py`.
+
+The supplied `.env.example` contains:
 
 ```env
 PROJECT_NAME=ThreatScope
@@ -124,7 +129,7 @@ DATABASE_URL=sqlite:///./threatscope.db
 URLHAUS_AUTH_KEY=
 ```
 
-The URLhaus authentication key is optional. Add a valid key only if you intend to use the optional reputation lookup.
+The URLhaus authentication key is optional.
 
 Start the backend from the `backend` directory:
 
@@ -144,9 +149,11 @@ Interactive API documentation:
 http://127.0.0.1:8000/docs
 ```
 
-### 2. Set up the frontend
+### 2. Set Up the Frontend
 
-Open a second terminal and return to the project root. Install the frontend dependencies:
+Open a second terminal and return to the project root.
+
+Install frontend dependencies:
 
 ```bash
 npm install
@@ -164,7 +171,9 @@ The Vite development server is configured for:
 http://localhost:5173
 ```
 
-The frontend uses `http://127.0.0.1:8000` as its default backend URL. To change it, configure `VITE_API_URL` in the frontend environment. The API client also supports `VITE_USE_SAMPLE=true` for sample data mode.
+The frontend uses `http://127.0.0.1:8000` as its default backend URL. To change it, configure `VITE_API_URL` in the frontend environment.
+
+The API client also supports `VITE_USE_SAMPLE=true` for sample data mode.
 
 To create a production build:
 
@@ -174,14 +183,14 @@ npm run build
 
 ## How ThreatScope Works
 
-1. **URL input:** The user enters a website address in the frontend.
+1. **URL Input:** The user enters a website address in the frontend.
 2. **Validation:** The backend validates and normalizes the submitted URL and checks that the target host is publicly routable.
-3. **Website assessment:** The scanner makes HTTP requests and inspects selected response headers, cookies, HTTPS/TLS-related behaviour, and redirects.
-4. **Reputation check:** When configured, the project can query URLhaus for URL reputation information.
-5. **Risk calculation:** The scoring service assigns weighted points to findings and calculates a risk score.
-6. **Saving results:** Scan information and findings are stored in the SQLite database through SQLAlchemy.
-7. **Report display:** The frontend presents the score, findings, recommendations, and scan history.
-8. **RAKSHA assistance:** The assistant provides rule-based explanations based on scan findings.
+3. **Website Assessment:** The scanner makes HTTP requests and inspects selected response headers, cookies, HTTPS/TLS-related behaviour, and redirects.
+4. **Reputation Check:** When configured, the project can query URLhaus for URL reputation information.
+5. **Risk Calculation:** The scoring service assigns weighted points to findings and calculates a risk score.
+6. **Saving Results:** Scan information and findings are stored in the SQLite database through SQLAlchemy.
+7. **Report Display:** The frontend presents the score, findings, recommendations, and scan history.
+8. **RAKSHA Assistance:** The assistant provides rule-based explanations based on scan findings.
 
 ## API Endpoints
 
@@ -239,7 +248,26 @@ Confidence indicators are not calibrated probabilities. Unavailable or inconclus
 
 ## OWASP References
 
-Selected checks are partially mapped to relevant OWASP Web Security Testing Guide (WSTG) and Application Security Verification Standard (ASVS 5.0) references. These mappings provide testing context only. They do not establish complete OWASP coverage or prove compliance.
+Selected checks are partially mapped to relevant OWASP standards and guidelines:
+
+- **OWASP Web Security Testing Guide (WSTG):** Provides guidance for testing website security.
+- **OWASP Application Security Verification Standard (ASVS 5.0):** Provides security verification requirements and references.
+
+These mappings provide testing context only. They do not establish complete OWASP coverage or prove compliance.
+
+## Future Scope
+
+ThreatScope can be enhanced in the future through the following improvements:
+
+- **Advanced Vulnerability Detection:** Include more comprehensive security checks to identify additional website vulnerabilities.
+- **AI-Powered Analysis:** Improve RAKSHA with advanced AI capabilities for more detailed explanations and recommendations.
+- **Detailed TLS Analysis:** Add deeper SSL/TLS configuration and certificate checks.
+- **Real-Time Monitoring:** Enable continuous website security monitoring and alerts.
+- **PDF Report Generation:** Allow users to download detailed security assessment reports.
+- **Expanded Threat Intelligence:** Integrate additional threat intelligence sources for better URL reputation analysis.
+- **Improved Dashboard:** Add more visual analytics and security trends.
+
+These improvements can make ThreatScope a more comprehensive and effective website security assessment platform.
 
 ## Testing
 
@@ -249,7 +277,9 @@ Run the backend tests from the `backend` directory:
 pytest -v
 ```
 
-The backend README records a test result of **36 tests passed**. Tests cover API behaviour, scanner checks, risk scoring, and explanation generation. This is the result documented in the project files; it is not a claim that the tests were rerun during this README preparation.
+The backend README records a test result of **36 tests passed**. Tests cover API behaviour, scanner checks, risk scoring, and explanation generation.
+
+This is the result documented in the project files; it is not a claim that the tests were rerun during this README preparation.
 
 ## Limitations
 
@@ -270,3 +300,4 @@ Use ThreatScope only on websites that you own or have explicit permission to ass
 ## Disclaimer
 
 ThreatScope is an experimental security assessment prototype. It is not a replacement for a professional penetration test, a comprehensive security audit, or continuous security monitoring.
+
