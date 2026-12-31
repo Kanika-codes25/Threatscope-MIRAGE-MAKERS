@@ -1,5 +1,4 @@
 
-
 # ThreatScope
 
 **Website Security Assessment and Threat Intelligence Platform**
@@ -7,6 +6,9 @@
 ThreatScope is a prototype platform for carrying out automated, non-invasive checks on a website. It presents security findings with severity levels, a heuristic risk score, confidence indicators, and remediation recommendations.
 
 The project includes a React frontend and a Python/FastAPI backend. It also includes **RAKSHA**, a rule-based assistant that explains scan findings and recommendations.
+
+# Prototype 
+https://drive.google.com/file/d/1q87aAFA0WdJg1WGq0u7AEUhsZhgKLFVT/view?usp=sharing
 
 ## Key Features
 
