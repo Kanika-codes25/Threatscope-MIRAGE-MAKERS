@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --color-paper: #edf0ea;
+  --color-ink: #23192d;
+  --color-muted: #625b69;
+  --color-line: #cfd4ca;
+  --color-action: #0d6e63;
+  --color-low: #3f7a2a;
+  --color-medium: #9a5b00;
+  --color-high: #a8204a;
+}
+
+body { @apply bg-paper text-ink antialiased; }
+:focus-visible { outline: 3px solid var(--color-action); outline-offset: 2px; }
+
+@media print {
+  aside, .no-print { display: none !important; }
+}

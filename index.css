@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --color-paper: #edf0ea;
+  --color-ink: #23192d;
+  --color-muted: #625b69;
+  --color-line: #cfd4ca;
+  --color-action: #0d6e63;
+  --color-low: #3f7a2a;
+  --color-medium: #9a5b00;
+  --color-high: #a8204a;
+}
+
+body { @apply bg-paper text-ink antialiased; }
+:focus-visible { outline: 3px solid var(--color-action); outline-offset: 2px; }
+
+@media print {
+  aside, .no-print { display: none !important; }
+}
+
+.mascot .body { animation: float 3s ease-in-out infinite; }
+.mascot .eyes { animation: blink 4s infinite; transform-origin: 60px 50px; }
+.mascot .mouth { transform-origin: 60px 78px; }
+.mascot.thinking .pupils { animation: look 1s ease-in-out infinite alternate; }
+.mascot.talking .mouth { animation: talk 0.3s ease-in-out infinite alternate; }
+
+@keyframes float { 50% { transform: translateY(-6px); } }
+@keyframes blink { 95% { transform: scaleY(0.1); } }
+@keyframes look { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
+@keyframes talk { to { transform: scaleY(3.5); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot * { animation: none !important; }
+}
